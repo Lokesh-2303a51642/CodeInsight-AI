@@ -1,0 +1,840 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CodeInsight AI</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/github-dark.min.css" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app-layout">
+    <!-- Sidebar -->
+    <aside class="sidebar">
+      <div class="sidebar-logo">
+        <div class="logo-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
+        </div>
+        <span>CodeInsight <span class="logo-ai">AI</span></span>
+      </div>
+
+      <nav class="sidebar-nav">
+        <button class="nav-item active" data-page="dashboard">
+          <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
+          Dashboard
+        </button>
+        <button class="nav-item" data-page="explain">
+          <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+          Error Explainer
+        </button>
+        <button class="nav-item" data-page="analyze">
+          <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+          Code Analyzer
+        </button>
+        <button class="nav-item" data-page="review">
+          <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+          Code Review
+        </button>
+        <button class="nav-item" data-page="chat">
+          <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+          AI Chat
+        </button>
+        <button class="nav-item" data-page="history">
+          <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+          History
+        </button>
+
+        <div class="nav-section-label">Advanced</div>
+
+        <button class="nav-item" data-page="translate">
+          <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 8l6 6"/><path d="M4 14l6-6 2-3"/><path d="M2 5h12"/><path d="M7 2h1"/><path d="M22 22l-5-10-5 10"/><path d="M14 18h6"/></svg>
+          Code Translator
+        </button>
+        <button class="nav-item" data-page="interview">
+          <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+          Interview Coach
+        </button>
+
+        <div class="nav-section-label">Career</div>
+
+        <button class="nav-item" data-page="jobanalyze">
+          <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2"/></svg>
+          JD Analyzer
+        </button>
+        <button class="nav-item" data-page="simplify">
+          <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>
+          Code Simplifier
+        </button>
+        <button class="nav-item" data-page="sysdesign">
+          <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="3" width="6" height="6" rx="1"/><rect x="16" y="3" width="6" height="6" rx="1"/><rect x="9" y="15" width="6" height="6" rx="1"/><path d="M5 9v3a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V9"/><line x1="12" y1="12" x2="12" y2="15"/></svg>
+          System Design
+        </button>
+        <button class="nav-item" data-page="roadmap">
+          <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+          Learning Roadmap
+        </button>
+      </nav>
+
+      <div class="sidebar-footer">
+        <!-- User section -->
+        <div class="user-section" id="user-section">
+          <div class="user-avatar" id="user-avatar">U</div>
+          <div class="user-info">
+            <div class="user-name" id="user-name">Loading...</div>
+            <div class="user-email" id="user-email"></div>
+          </div>
+          <div class="user-actions">
+            <button class="icon-btn theme-btn" id="theme-toggle" title="Toggle theme">
+              <svg id="theme-icon-dark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+              <svg id="theme-icon-light" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="display:none"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
+            </button>
+            <button class="icon-btn logout-btn" id="logout-btn" title="Sign out">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
+            </button>
+          </div>
+        </div>
+        <div class="model-badge">
+          <span class="model-dot"></span>
+          <span>Auto (6 Models)</span>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content">
+
+      <!-- Dashboard Page -->
+      <div id="page-dashboard" class="page active">
+        <div class="page-header">
+          <div>
+            <h1>Dashboard</h1>
+            <p class="page-subtitle">Your AI-powered coding workspace</p>
+          </div>
+        </div>
+
+        <div class="stats-grid">
+          <div class="stat-card">
+            <div class="stat-icon stat-icon-purple">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+            </div>
+            <div>
+              <div class="stat-value" id="stat-errors">0</div>
+              <div class="stat-label">Errors Explained</div>
+            </div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-icon stat-icon-blue">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+            </div>
+            <div>
+              <div class="stat-value" id="stat-analyses">0</div>
+              <div class="stat-label">Code Analyses</div>
+            </div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-icon stat-icon-green">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+            </div>
+            <div>
+              <div class="stat-value" id="stat-reviews">0</div>
+              <div class="stat-label">Code Reviews</div>
+            </div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-icon stat-icon-amber">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+            </div>
+            <div>
+              <div class="stat-value" id="stat-chats">0</div>
+              <div class="stat-label">AI Chats</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="dashboard-grid">
+          <div class="card">
+            <div class="card-header">
+              <h2>Quick Actions</h2>
+            </div>
+            <div class="quick-actions">
+              <button class="quick-action-btn" data-page="explain">
+                <div class="qa-icon qa-purple">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+                </div>
+                <div class="qa-text">
+                  <div class="qa-title">Explain an Error</div>
+                  <div class="qa-desc">Paste your error for instant explanation</div>
+                </div>
+                <svg class="qa-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"/></svg>
+              </button>
+              <button class="quick-action-btn" data-page="analyze">
+                <div class="qa-icon qa-blue">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+                </div>
+                <div class="qa-text">
+                  <div class="qa-title">Analyze Code</div>
+                  <div class="qa-desc">Get complexity, issues &amp; improvements</div>
+                </div>
+                <svg class="qa-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"/></svg>
+              </button>
+              <button class="quick-action-btn" data-page="review">
+                <div class="qa-icon qa-green">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+                </div>
+                <div class="qa-text">
+                  <div class="qa-title">Code Review</div>
+                  <div class="qa-desc">Security, performance &amp; design feedback</div>
+                </div>
+                <svg class="qa-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"/></svg>
+              </button>
+              <button class="quick-action-btn" data-page="chat">
+                <div class="qa-icon qa-amber">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+                </div>
+                <div class="qa-text">
+                  <div class="qa-title">Chat with AI</div>
+                  <div class="qa-desc">Ask anything about code &amp; architecture</div>
+                </div>
+                <svg class="qa-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"/></svg>
+              </button>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-header">
+              <h2>Recent Activity</h2>
+              <button class="btn-ghost btn-sm" data-page="history">View All</button>
+            </div>
+            <div id="recent-activity" class="recent-list">
+              <div class="empty-state">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+                <p>No activity yet. Start by explaining an error or analyzing code.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Error Explainer Page -->
+      <div id="page-explain" class="page">
+        <div class="page-header">
+          <h1>Error Explainer</h1>
+          <p class="page-subtitle">Paste any error message or buggy code — get a clear explanation and fix in real-time</p>
+        </div>
+        <div class="tool-layout">
+          <div class="card input-card">
+            <div class="card-header">
+              <h2>Input</h2>
+              <div class="header-actions">
+                <span id="explain-lang-badge" class="lang-badge hidden"></span>
+                <span id="explain-char-count" class="char-count">0 chars</span>
+              </div>
+            </div>
+            <textarea id="explain-input" class="code-textarea" placeholder="Paste your error message or problematic code here...
+
+Example:
+TypeError: Cannot read properties of undefined (reading 'map')
+  at App.js:24:15" spellcheck="false"></textarea>
+            <div class="card-footer">
+              <button id="explain-clear" class="btn btn-ghost">Clear</button>
+              <button id="explain-submit" class="btn btn-primary">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+                Explain Error
+              </button>
+            </div>
+          </div>
+          <div class="card output-card">
+            <div class="card-header">
+              <h2>AI Explanation</h2>
+              <div class="header-actions">
+                <span id="explain-status" class="status-badge hidden"></span>
+                <button id="explain-copy" class="btn btn-ghost btn-sm hidden">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+                  Copy
+                </button>
+              </div>
+            </div>
+            <div id="explain-output" class="output-area">
+              <div class="output-placeholder">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+                <p>Your explanation will stream in real-time here</p>
+                <span>Press <kbd>Ctrl+Enter</kbd> to submit</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Code Analyzer Page -->
+      <div id="page-analyze" class="page">
+        <div class="page-header">
+          <h1>Code Analyzer</h1>
+          <p class="page-subtitle">Deep analysis: time complexity, bugs, and improvement opportunities</p>
+        </div>
+        <div class="tool-layout">
+          <div class="card input-card">
+            <div class="card-header">
+              <h2>Input</h2>
+              <div class="header-actions">
+                <span id="analyze-lang-badge" class="lang-badge hidden"></span>
+                <select id="analyze-lang-select" class="lang-select">
+                  <option value="">Auto-detect</option>
+                  <option value="JavaScript">JavaScript</option>
+                  <option value="TypeScript">TypeScript</option>
+                  <option value="Python">Python</option>
+                  <option value="Java">Java</option>
+                  <option value="C++">C++</option>
+                  <option value="C">C</option>
+                  <option value="Go">Go</option>
+                  <option value="Rust">Rust</option>
+                  <option value="PHP">PHP</option>
+                  <option value="Ruby">Ruby</option>
+                  <option value="Swift">Swift</option>
+                  <option value="Kotlin">Kotlin</option>
+                  <option value="SQL">SQL</option>
+                </select>
+              </div>
+            </div>
+            <textarea id="analyze-input" class="code-textarea" placeholder="Paste your code here for analysis..." spellcheck="false"></textarea>
+            <div class="card-footer">
+              <button id="analyze-clear" class="btn btn-ghost">Clear</button>
+              <button id="analyze-submit" class="btn btn-primary btn-blue">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+                Analyze Code
+              </button>
+            </div>
+          </div>
+          <div class="card output-card">
+            <div class="card-header">
+              <h2>Analysis Report</h2>
+              <div class="header-actions">
+                <span id="analyze-status" class="status-badge hidden"></span>
+                <button id="analyze-copy" class="btn btn-ghost btn-sm hidden">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+                  Copy
+                </button>
+              </div>
+            </div>
+            <div id="analyze-output" class="output-area">
+              <div class="output-placeholder">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+                <p>Analysis results will stream in real-time here</p>
+                <span>Press <kbd>Ctrl+Enter</kbd> to submit</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Code Review Page -->
+      <div id="page-review" class="page">
+        <div class="page-header">
+          <h1>Code Review</h1>
+          <p class="page-subtitle">Senior-engineer-level review: security, performance, architecture &amp; more</p>
+        </div>
+        <div class="tool-layout">
+          <div class="card input-card">
+            <div class="card-header">
+              <h2>Input</h2>
+              <div class="header-actions">
+                <span id="review-lang-badge" class="lang-badge hidden"></span>
+              </div>
+            </div>
+            <textarea id="review-input" class="code-textarea" placeholder="Paste the code you want reviewed..." spellcheck="false"></textarea>
+            <div class="review-context-row">
+              <input id="review-context" type="text" class="context-input" placeholder="Optional: describe what this code does" />
+            </div>
+            <div class="card-footer">
+              <button id="review-clear" class="btn btn-ghost">Clear</button>
+              <button id="review-submit" class="btn btn-primary btn-green">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/></svg>
+                Start Review
+              </button>
+            </div>
+          </div>
+          <div class="card output-card">
+            <div class="card-header">
+              <h2>Review Feedback</h2>
+              <div class="header-actions">
+                <span id="review-status" class="status-badge hidden"></span>
+                <button id="review-copy" class="btn btn-ghost btn-sm hidden">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+                  Copy
+                </button>
+              </div>
+            </div>
+            <div id="review-output" class="output-area">
+              <div class="output-placeholder">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+                <p>Code review feedback will stream here</p>
+                <span>Press <kbd>Ctrl+Enter</kbd> to submit</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- AI Chat Page -->
+      <div id="page-chat" class="page">
+        <div class="page-header chat-header">
+          <div>
+            <h1>AI Chat</h1>
+            <p class="page-subtitle">Conversational AI for code questions, architecture &amp; debugging</p>
+          </div>
+          <button id="chat-clear-btn" class="btn btn-ghost">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="3 6 5 6 21 6"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg>
+            Clear Chat
+          </button>
+        </div>
+        <div class="chat-container">
+          <div id="chat-messages" class="chat-messages">
+            <div class="chat-welcome" id="chat-welcome">
+              <div class="welcome-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+              </div>
+              <h3>Start a conversation</h3>
+              <p>Ask me anything about code, debugging, system design, or best practices.</p>
+              <div class="chat-suggestions">
+                <button class="suggestion-chip">How do I optimize a slow SQL query?</button>
+                <button class="suggestion-chip">Explain REST vs GraphQL</button>
+                <button class="suggestion-chip">Best way to handle async errors in JS?</button>
+                <button class="suggestion-chip">How do I implement rate limiting?</button>
+              </div>
+            </div>
+          </div>
+          <div class="chat-input-area">
+            <div class="chat-input-wrapper">
+              <textarea id="chat-input" class="chat-textarea" placeholder="Ask anything about code..." rows="1" spellcheck="false"></textarea>
+              <button id="chat-send" class="chat-send-btn">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+              </button>
+            </div>
+            <div class="chat-hint">Press <kbd>Ctrl+Enter</kbd> to send &middot; <kbd>Enter</kbd> for new line</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- History Page -->
+      <div id="page-history" class="page">
+        <div class="page-header">
+          <h1>History</h1>
+          <p class="page-subtitle">Your past AI interactions</p>
+        </div>
+        <div class="history-toolbar">
+          <div class="history-filters">
+            <button class="filter-btn active" data-filter="all">All</button>
+            <button class="filter-btn" data-filter="error">Errors</button>
+            <button class="filter-btn" data-filter="analyze">Analyses</button>
+            <button class="filter-btn" data-filter="review">Reviews</button>
+            <button class="filter-btn" data-filter="chat">Chats</button>
+          </div>
+          <button id="clear-history-btn" class="btn btn-ghost btn-danger">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="3 6 5 6 21 6"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg>
+            Clear All
+          </button>
+        </div>
+        <div id="history-list" class="history-list">
+          <div class="empty-state">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+            <p>No history yet. Your interactions will be saved here automatically.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Job Description Analyzer Page -->
+      <div id="page-jobanalyze" class="page">
+        <div class="page-header">
+          <div>
+            <h1>JD Analyzer</h1>
+            <p class="page-subtitle">Paste any job description — get a skill gap analysis, must-haves, and a personalized 30-day prep plan</p>
+          </div>
+        </div>
+        <div class="tool-layout">
+          <div class="card input-card" style="display:flex;flex-direction:column">
+            <div class="card-header">
+              <h2>Job Description</h2>
+            </div>
+            <textarea id="jobanalyze-input" class="code-textarea" style="flex:2;min-height:180px" placeholder="Paste the full job description here...
+
+Works best with:
+• Full JD from LinkedIn, Indeed, company websites
+• Software Engineer, Data Engineer, ML Engineer, DevOps, etc.
+• Any level: Intern, Junior, Mid, Senior" spellcheck="true"></textarea>
+            <div class="card-header" style="border-top:1px solid var(--card-border);margin-top:0">
+              <h2>Your Background <span style="font-weight:400;color:var(--text-muted);font-size:12px">(optional)</span></h2>
+            </div>
+            <textarea id="jobanalyze-background" class="code-textarea" style="flex:1;min-height:80px" placeholder="Briefly describe your current skills & experience (helps personalize the gap analysis)...
+
+Example: 2 years Python, basic SQL, familiar with REST APIs, no cloud experience" spellcheck="true"></textarea>
+            <div class="card-footer">
+              <button id="jobanalyze-clear" class="btn btn-ghost">Clear</button>
+              <button id="jobanalyze-submit" class="btn btn-primary" style="background:var(--blue);box-shadow:0 0 0 0 var(--blue-glow)">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2"/></svg>
+                Analyze JD
+              </button>
+            </div>
+          </div>
+          <div class="card output-card">
+            <div class="card-header">
+              <h2>Analysis &amp; Prep Plan</h2>
+              <div class="header-actions">
+                <span id="jobanalyze-status" class="status-badge hidden"></span>
+                <button id="jobanalyze-copy" class="btn btn-ghost btn-sm hidden">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+                  Copy
+                </button>
+              </div>
+            </div>
+            <div id="jobanalyze-output" class="output-area">
+              <div class="output-placeholder">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2"/></svg>
+                <p>Your skill gap analysis &amp; 30-day prep plan will appear here</p>
+                <span>Paste a job description and hit Analyze JD</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Code Simplifier Page -->
+      <div id="page-simplify" class="page">
+        <div class="page-header">
+          <div>
+            <h1>Code Simplifier</h1>
+            <p class="page-subtitle">Turn complex or intimidating code into clear, readable code with plain-English explanations</p>
+          </div>
+          <div class="difficulty-row">
+            <label class="translate-lang-label">Audience</label>
+            <select id="simplify-audience" class="lang-select">
+              <option value="beginner">🌱 Complete Beginner</option>
+              <option value="intermediate" selected>📘 Intermediate</option>
+              <option value="simplify">⚡ Just Clean It Up</option>
+            </select>
+          </div>
+        </div>
+        <div class="tool-layout">
+          <div class="card input-card">
+            <div class="card-header">
+              <h2>Complex Code</h2>
+              <div class="header-actions">
+                <span id="simplify-lang-badge" class="lang-badge hidden"></span>
+                <select id="simplify-lang-select" class="lang-select">
+                  <option value="">Auto-detect</option>
+                  <option>JavaScript</option><option>TypeScript</option><option>Python</option>
+                  <option>Java</option><option>C++</option><option>C</option>
+                  <option>Go</option><option>Rust</option><option>PHP</option><option>Ruby</option>
+                </select>
+              </div>
+            </div>
+            <textarea id="simplify-input" class="code-textarea" placeholder="Paste any complex or confusing code here...
+
+Great for: code you found online, legacy code, interview solutions you don't fully understand, or your own complicated code that needs cleaning up." spellcheck="false"></textarea>
+            <div class="card-footer">
+              <button id="simplify-clear" class="btn btn-ghost">Clear</button>
+              <button id="simplify-submit" class="btn btn-primary">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>
+                Simplify &amp; Explain
+              </button>
+            </div>
+          </div>
+          <div class="card output-card">
+            <div class="card-header">
+              <h2>Simplified Explanation</h2>
+              <div class="header-actions">
+                <span id="simplify-status" class="status-badge hidden"></span>
+                <button id="simplify-copy" class="btn btn-ghost btn-sm hidden">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+                  Copy
+                </button>
+              </div>
+            </div>
+            <div id="simplify-output" class="output-area">
+              <div class="output-placeholder">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>
+                <p>Simplified code with step-by-step explanation will appear here</p>
+                <span>Concepts, patterns, and gotchas explained in plain English</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- System Design Practice Page -->
+      <div id="page-sysdesign" class="page">
+        <div class="page-header">
+          <div>
+            <h1>System Design Practice</h1>
+            <p class="page-subtitle">Get a full interview-style system design walkthrough — requirements, architecture, scaling, tradeoffs &amp; insider tips</p>
+          </div>
+          <div class="difficulty-row">
+            <label class="translate-lang-label">Target Level</label>
+            <select id="sysdesign-level" class="lang-select">
+              <option value="junior">Junior / New Grad</option>
+              <option value="mid-level" selected>Mid-Level</option>
+              <option value="senior">Senior</option>
+              <option value="staff">Staff / Principal</option>
+            </select>
+          </div>
+        </div>
+        <div class="roadmap-input-card card">
+          <div class="roadmap-input-row">
+            <div class="roadmap-topic-wrap">
+              <label class="translate-lang-label">System to Design</label>
+              <input id="sysdesign-topic" type="text" class="roadmap-topic-input" placeholder="e.g. Design Twitter, URL Shortener, Netflix, Uber, WhatsApp, Instagram Feed..." />
+            </div>
+            <button id="sysdesign-submit" class="btn btn-primary btn-roadmap" style="background:var(--accent);box-shadow:0 0 0 0 var(--accent-glow)">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="3" width="6" height="6" rx="1"/><rect x="16" y="3" width="6" height="6" rx="1"/><rect x="9" y="15" width="6" height="6" rx="1"/><path d="M5 9v3a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V9"/><line x1="12" y1="12" x2="12" y2="15"/></svg>
+              Design It
+            </button>
+          </div>
+          <div class="roadmap-examples">
+            <span class="roadmap-ex-label">Try:</span>
+            <button class="roadmap-chip" onclick="document.getElementById('sysdesign-topic').value=this.textContent">Design Twitter</button>
+            <button class="roadmap-chip" onclick="document.getElementById('sysdesign-topic').value=this.textContent">URL Shortener</button>
+            <button class="roadmap-chip" onclick="document.getElementById('sysdesign-topic').value=this.textContent">Netflix Streaming</button>
+            <button class="roadmap-chip" onclick="document.getElementById('sysdesign-topic').value=this.textContent">Uber Ride Matching</button>
+            <button class="roadmap-chip" onclick="document.getElementById('sysdesign-topic').value=this.textContent">WhatsApp Messaging</button>
+            <button class="roadmap-chip" onclick="document.getElementById('sysdesign-topic').value=this.textContent">Google Drive</button>
+            <button class="roadmap-chip" onclick="document.getElementById('sysdesign-topic').value=this.textContent">Rate Limiter</button>
+          </div>
+        </div>
+        <div class="card" id="sysdesign-output-card">
+          <div class="card-header">
+            <h2 id="sysdesign-output-title">System Design Walkthrough</h2>
+            <div class="header-actions">
+              <span id="sysdesign-status" class="status-badge hidden"></span>
+              <button id="sysdesign-copy" class="btn btn-ghost btn-sm hidden">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+                Copy
+              </button>
+            </div>
+          </div>
+          <div id="sysdesign-output" class="output-area" style="max-height:65vh">
+            <div class="output-placeholder">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="2" y="3" width="6" height="6" rx="1"/><rect x="16" y="3" width="6" height="6" rx="1"/><rect x="9" y="15" width="6" height="6" rx="1"/><path d="M5 9v3a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V9"/><line x1="12" y1="12" x2="12" y2="15"/></svg>
+              <p>Your system design walkthrough will appear here</p>
+              <span>Enter a system above and click Design It</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Learning Roadmap Page -->
+      <div id="page-roadmap" class="page">
+        <div class="page-header">
+          <h1>Learning Roadmap</h1>
+          <p class="page-subtitle">Get a concrete, phase-by-phase learning plan for any programming topic — personalized to your level</p>
+        </div>
+        <div class="roadmap-input-card card">
+          <div class="roadmap-input-row">
+            <div class="roadmap-topic-wrap">
+              <label class="translate-lang-label">Topic or Skill to Learn</label>
+              <input id="roadmap-topic" type="text" class="roadmap-topic-input" placeholder="e.g. React hooks, system design, SQL optimization, Docker, machine learning..." />
+            </div>
+            <div class="roadmap-level-wrap">
+              <label class="translate-lang-label">Current Level</label>
+              <select id="roadmap-level" class="lang-select">
+                <option value="complete beginner">🌱 Complete Beginner</option>
+                <option value="beginner who knows programming basics" selected>📗 Know Basics</option>
+                <option value="intermediate developer">📘 Intermediate</option>
+                <option value="senior developer">🚀 Senior</option>
+              </select>
+            </div>
+            <button id="roadmap-submit" class="btn btn-primary btn-roadmap">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+              Build Roadmap
+            </button>
+          </div>
+          <div class="roadmap-examples">
+            <span class="roadmap-ex-label">Try:</span>
+            <button class="roadmap-chip" onclick="document.getElementById('roadmap-topic').value=this.textContent">React</button>
+            <button class="roadmap-chip" onclick="document.getElementById('roadmap-topic').value=this.textContent">System Design</button>
+            <button class="roadmap-chip" onclick="document.getElementById('roadmap-topic').value=this.textContent">SQL &amp; Databases</button>
+            <button class="roadmap-chip" onclick="document.getElementById('roadmap-topic').value=this.textContent">Docker &amp; DevOps</button>
+            <button class="roadmap-chip" onclick="document.getElementById('roadmap-topic').value=this.textContent">Machine Learning</button>
+            <button class="roadmap-chip" onclick="document.getElementById('roadmap-topic').value=this.textContent">TypeScript</button>
+            <button class="roadmap-chip" onclick="document.getElementById('roadmap-topic').value=this.textContent">Algorithms &amp; DSA</button>
+          </div>
+        </div>
+        <div class="card" id="roadmap-output-card" style="display:none">
+          <div class="card-header">
+            <h2 id="roadmap-output-title">Learning Roadmap</h2>
+            <div class="header-actions">
+              <span id="roadmap-status" class="status-badge hidden"></span>
+              <button id="roadmap-copy" class="btn btn-ghost btn-sm hidden">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+                Copy
+              </button>
+            </div>
+          </div>
+          <div id="roadmap-output" class="output-area" style="max-height:65vh"></div>
+        </div>
+      </div>
+
+      <!-- Code Translator Page -->
+      <div id="page-translate" class="page">
+        <div class="page-header">
+          <div>
+            <h1>Code Translator</h1>
+            <p class="page-subtitle">Convert code between languages idiomatically — the way a native developer would write it, not just a syntax swap</p>
+          </div>
+        </div>
+        <div class="translate-lang-row">
+          <div class="translate-lang-group">
+            <label class="translate-lang-label">From</label>
+            <select id="translate-from" class="lang-select translate-select">
+              <option value="">Auto-detect</option>
+              <option>JavaScript</option><option>TypeScript</option><option>Python</option>
+              <option>Java</option><option>C++</option><option>C</option>
+              <option>Go</option><option>Rust</option><option>PHP</option>
+              <option>Ruby</option><option>Swift</option><option>Kotlin</option>
+              <option>C#</option><option>SQL</option><option>Bash</option>
+            </select>
+          </div>
+          <div class="translate-arrow-wrap">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+          </div>
+          <div class="translate-lang-group">
+            <label class="translate-lang-label">To</label>
+            <select id="translate-to" class="lang-select translate-select">
+              <option value="">Select target language</option>
+              <option>JavaScript</option><option>TypeScript</option><option>Python</option>
+              <option>Java</option><option>C++</option><option>C</option>
+              <option>Go</option><option>Rust</option><option>PHP</option>
+              <option>Ruby</option><option>Swift</option><option>Kotlin</option>
+              <option>C#</option><option>SQL</option><option>Bash</option>
+            </select>
+          </div>
+        </div>
+        <div class="tool-layout">
+          <div class="card input-card">
+            <div class="card-header">
+              <h2>Source Code</h2>
+              <div class="header-actions">
+                <span id="translate-lang-badge" class="lang-badge hidden"></span>
+                <span id="translate-char-count" class="char-count">0 chars</span>
+              </div>
+            </div>
+            <textarea id="translate-input" class="code-textarea" placeholder="Paste the code you want to translate..." spellcheck="false"></textarea>
+            <div class="card-footer">
+              <button id="translate-clear" class="btn btn-ghost">Clear</button>
+              <button id="translate-submit" class="btn btn-primary" style="background:var(--blue);box-shadow:0 0 0 0 var(--blue-glow)">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 8l6 6"/><path d="M4 14l6-6 2-3"/><path d="M2 5h12"/><path d="M7 2h1"/><path d="M22 22l-5-10-5 10"/><path d="M14 18h6"/></svg>
+                Translate
+              </button>
+            </div>
+          </div>
+          <div class="card output-card">
+            <div class="card-header">
+              <h2>Idiomatic Translation</h2>
+              <div class="header-actions">
+                <span id="translate-status" class="status-badge hidden"></span>
+                <button id="translate-copy" class="btn btn-ghost btn-sm hidden">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+                  Copy
+                </button>
+              </div>
+            </div>
+            <div id="translate-output" class="output-area">
+              <div class="output-placeholder">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M5 8l6 6"/><path d="M4 14l6-6 2-3"/><path d="M2 5h12"/><path d="M7 2h1"/><path d="M22 22l-5-10-5 10"/><path d="M14 18h6"/></svg>
+                <p>Translated code with idiomatic explanation will appear here</p>
+                <span>Select target language and press Translate</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Interview Coach Page -->
+      <div id="page-interview" class="page">
+        <div class="page-header">
+          <div>
+            <h1>Interview Coach</h1>
+            <p class="page-subtitle">Paste any code — get 5 targeted interview questions, model answers, and red flags to avoid</p>
+          </div>
+          <div class="difficulty-row">
+            <label class="translate-lang-label">Target Level</label>
+            <select id="interview-level" class="lang-select">
+              <option value="junior">Junior</option>
+              <option value="mid-level" selected>Mid-Level</option>
+              <option value="senior">Senior</option>
+              <option value="principal">Principal / Staff</option>
+            </select>
+          </div>
+        </div>
+        <div class="tool-layout">
+          <div class="card input-card">
+            <div class="card-header">
+              <h2>Your Code</h2>
+              <div class="header-actions">
+                <span id="interview-lang-badge" class="lang-badge hidden"></span>
+                <select id="interview-lang-select" class="lang-select">
+                  <option value="">Auto-detect</option>
+                  <option>JavaScript</option><option>TypeScript</option><option>Python</option>
+                  <option>Java</option><option>C++</option><option>C</option>
+                  <option>Go</option><option>Rust</option><option>PHP</option><option>Ruby</option>
+                </select>
+              </div>
+            </div>
+            <textarea id="interview-input" class="code-textarea" placeholder="Paste the code you'd like interview questions about...
+
+Tip: Functions, algorithms, or design patterns work great here." spellcheck="false"></textarea>
+            <div class="card-footer">
+              <button id="interview-clear" class="btn btn-ghost">Clear</button>
+              <button id="interview-submit" class="btn btn-primary" style="background:var(--green);box-shadow:0 0 0 0 var(--green-glow)">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/></svg>
+                Generate Questions
+              </button>
+            </div>
+          </div>
+          <div class="card output-card">
+            <div class="card-header">
+              <h2>Interview Q&amp;A</h2>
+              <div class="header-actions">
+                <span id="interview-status" class="status-badge hidden"></span>
+                <button id="interview-copy" class="btn btn-ghost btn-sm hidden">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+                  Copy
+                </button>
+              </div>
+            </div>
+            <div id="interview-output" class="output-area">
+              <div class="output-placeholder">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/></svg>
+                <p>Interview questions and model answers will appear here</p>
+                <span>Questions are tailored specifically to your code</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+
+    </main>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="toast hidden"></div>
+
+  <!-- History Detail Modal -->
+  <div id="modal" class="modal hidden">
+    <div class="modal-backdrop" id="modal-backdrop"></div>
+    <div class="modal-content">
+      <div class="modal-header">
+        <h3 id="modal-title">Detail</h3>
+        <button id="modal-close" class="btn-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+      </div>
+      <div id="modal-body" class="modal-body"></div>
+    </div>
+  </div>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/marked@9.1.6/marked.min.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
